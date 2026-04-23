@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+C:\Users\User\OneDrive\Desktop\Tecni de Program. Orie. Obj - 14664\Simulador de Ahorros\.metadata\.plugins\org.eclipse.jdt.core
+1865797976.index
+3608688561.index
+388581857.index

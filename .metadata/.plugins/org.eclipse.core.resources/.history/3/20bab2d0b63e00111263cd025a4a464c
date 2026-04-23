@@ -1,0 +1,31 @@
+package Clase;
+
+import java.time.LocalDate;
+
+public class ahorro {
+private double monto;
+private LocalDate fecha;
+
+public ahorro(double monto, LocalDate fecha) {
+	
+	this.monto = monto;
+	this.fecha = fecha;
+}
+
+public double getMonto() {
+	return monto;
+}
+
+public void setMonto(double monto) {
+	this.monto = monto;
+}
+
+public LocalDate getFecha() {
+	return fecha;
+}
+
+public void setFecha(LocalDate fecha) {
+	this.fecha = fecha;
+}
+
+}

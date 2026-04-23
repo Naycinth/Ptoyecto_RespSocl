@@ -1,0 +1,272 @@
+package GUI;
+
+import java.awt.BorderLayout;
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import Arreglo.Control_Ahorro;
+import Clase.Ahorro;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import java.awt.Font;
+import javax.swing.JTextField;
+import javax.swing.JButton;
+import javax.swing.JProgressBar;
+import javax.swing.JTextArea;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.util.ResourceBundle.Control;
+import java.awt.event.ActionEvent;
+
+public class Ventana extends JFrame implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JLabel lblNewLabel;
+	private JLabel lblNewLabel_1;
+	private JLabel lblNewLabel_2;
+	private JLabel lblNewLabel_3;
+	private JTextField txtMonto;
+	private JTextField txtfecha;
+	private JLabel lblNewLabel_4;
+	private JTextField txtnota;
+	private JTextField txtMetaAhrr;
+	private JButton btnAgregar;
+	private JButton btnEliminar;
+	private JButton btnReportar;
+	private JLabel lblNewLabel_5;
+	private JLabel lblNewLabel_6;
+	private JProgressBar progressBar;
+	private JTextField textField;
+	private JTextArea txtS;
+	private JButton btnBuscar;
+	private JButton btnModificar;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Ventana frame = new Ventana();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public Ventana() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 731, 555);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		{
+			lblNewLabel = new JLabel("SIMULADOR DE AHORROS");
+			lblNewLabel.setFont(new Font("Arial Black", Font.BOLD, 20));
+			lblNewLabel.setBounds(210, 11, 321, 52);
+			contentPane.add(lblNewLabel);
+		}
+		{
+			lblNewLabel_1 = new JLabel("Ingrese monto: ");
+			lblNewLabel_1.setFont(new Font("Arial Narrow", Font.BOLD, 14));
+			lblNewLabel_1.setBounds(10, 75, 87, 20);
+			contentPane.add(lblNewLabel_1);
+		}
+		{
+			lblNewLabel_2 = new JLabel("Ingrese Fecha:");
+			lblNewLabel_2.setFont(new Font("Arial Narrow", Font.BOLD, 14));
+			lblNewLabel_2.setBounds(210, 75, 87, 20);
+			contentPane.add(lblNewLabel_2);
+		}
+		{
+			lblNewLabel_3 = new JLabel("Ingrese meta de ahorro:");
+			lblNewLabel_3.setFont(new Font("Arial Narrow", Font.BOLD, 14));
+			lblNewLabel_3.setBounds(10, 117, 143, 17);
+			contentPane.add(lblNewLabel_3);
+		}
+		{
+			txtMonto = new JTextField();
+			txtMonto.setBounds(96, 77, 86, 20);
+			contentPane.add(txtMonto);
+			txtMonto.setColumns(10);
+		}
+		{
+			txtfecha = new JTextField();
+			txtfecha.setBounds(292, 77, 86, 20);
+			contentPane.add(txtfecha);
+			txtfecha.setColumns(10);
+		}
+		{
+			lblNewLabel_4 = new JLabel("Nota: ");
+			lblNewLabel_4.setFont(new Font("Arial Narrow", Font.BOLD, 14));
+			lblNewLabel_4.setBounds(417, 78, 46, 14);
+			contentPane.add(lblNewLabel_4);
+		}
+		{
+			txtnota = new JTextField();
+			txtnota.setBounds(455, 77, 179, 20);
+			contentPane.add(txtnota);
+			txtnota.setColumns(10);
+		}
+		{
+			txtMetaAhrr = new JTextField();
+			txtMetaAhrr.setBounds(147, 117, 86, 20);
+			contentPane.add(txtMetaAhrr);
+			txtMetaAhrr.setColumns(10);
+		}
+		{
+			btnAgregar = new JButton("Agregar");
+			btnAgregar.addActionListener(this);
+			btnAgregar.setBounds(331, 116, 89, 23);
+			contentPane.add(btnAgregar);
+		}
+		{
+			btnEliminar = new JButton("Eliminar");
+			btnEliminar.addActionListener(this);
+			btnEliminar.setBounds(430, 116, 89, 23);
+			contentPane.add(btnEliminar);
+		}
+		{
+			btnReportar = new JButton("Reportar");
+			btnReportar.addActionListener(this);
+			btnReportar.setBounds(240, 116, 89, 23);
+			contentPane.add(btnReportar);
+		}
+		{
+			lblNewLabel_5 = new JLabel("Progreso: ");
+			lblNewLabel_5.setFont(new Font("Arial Black", Font.BOLD, 14));
+			lblNewLabel_5.setBounds(10, 440, 113, 17);
+			contentPane.add(lblNewLabel_5);
+		}
+		{
+			lblNewLabel_6 = new JLabel("Total Ahorrado: S/.");
+			lblNewLabel_6.setBounds(10, 468, 113, 14);
+			contentPane.add(lblNewLabel_6);
+		}
+		{
+			progressBar = new JProgressBar();
+			progressBar.setBounds(10, 485, 336, 20);
+			contentPane.add(progressBar);
+		}
+		{
+			textField = new JTextField();
+			textField.setEditable(false);
+			textField.setBounds(357, 485, 162, 20);
+			contentPane.add(textField);
+			textField.setColumns(10);
+		}
+		{
+			txtS = new JTextArea();
+			txtS.setBounds(10, 165, 695, 264);
+			contentPane.add(txtS);
+		}
+		{
+			btnBuscar = new JButton("Buscar");
+			btnBuscar.addActionListener(this);
+			btnBuscar.setBounds(529, 116, 89, 23);
+			contentPane.add(btnBuscar);
+		}
+		{
+			btnModificar = new JButton("Modificar");
+			btnModificar.addActionListener(this);
+			btnModificar.setBounds(616, 131, 89, 23);
+			contentPane.add(btnModificar);
+		}
+
+	}
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource() == btnModificar) {
+			do_btnModificar_actionPerformed(e);
+		}
+		if (e.getSource() == btnBuscar) {
+			do_btnBuscar_actionPerformed(e);
+		}
+		if (e.getSource() == btnAgregar) {
+			do_btnAgregar_actionPerformed(e);
+		}
+		if (e.getSource() == btnReportar) {
+			do_btnReportar_actionPerformed(e);
+		}
+		if (e.getSource() == btnEliminar) {
+			do_btnEliminar_actionPerformed(e);
+		}
+	}
+	Control_Ahorro control = new Control_Ahorro();
+	protected void do_btnEliminar_actionPerformed(ActionEvent e) {
+		Ahorro a1 = control.buscar(LeerFecha());
+		if (a1 != null) control.eliminar(a1);
+		else JOptionPane.showMessageDialog(this, "La fecha no existe");
+		txtfecha.setText("");
+		txtS.setText("");
+		Listado();
+	}
+	protected void do_btnReportar_actionPerformed(ActionEvent e) {
+		txtS.setText("");
+		Listado();
+	 }
+	void Imprimir(String s) {
+		txtS.append(s+"\n");
+	}
+	void Listado() {
+		Imprimir("Fecha\tMonto en S/.\tNota");
+		for (int i = 0; i < control.tamaño(); i++) {
+			Imprimir(""+control.obtener(i).getFecha()+"\t"+""+control.obtener(i).getMonto()+"\t"+""+control.obtener(i).getNota()+"\t");
+		}
+	}
+	
+	protected void do_btnAgregar_actionPerformed(ActionEvent e) {
+		
+		Ahorro a1 = control.buscar(LeerFecha());
+		if (a1 == null) {
+			Ahorro a11 = new Ahorro(LeerFecha(),LeerMonto(), LeerNota());
+			control.Agregar(a11);
+			Listado();
+		}
+	}
+	LocalDate LeerFecha() {
+		try {
+			Da
+		}
+		return LocalDate.parse(txtfecha.getText());
+	}
+	double LeerMonto() {
+		return Double.parseDouble(txtMonto.getText());
+	}
+	String LeerNota() {
+		return txtnota.getText();
+	}
+	protected void do_btnBuscar_actionPerformed(ActionEvent e) {
+		txtS.setText("");
+		Ahorro ah = control.buscar(LeerFecha());
+		if (ah != null) {
+			Imprimir("Fecha\tMonto en S/.\tNota");
+			Imprimir( ah.getFecha()+"\t"+ ah.getMonto()+"\t"+ah.getNota());
+		}else JOptionPane.showMessageDialog(this, "La fecha no existe");
+	}
+	protected void do_btnModificar_actionPerformed(ActionEvent e) {
+		Ahorro ah = control.buscar(LeerFecha());
+		if ( ah != null) {
+			ah.setFecha(LeerFecha());
+			ah.setMonto(LeerMonto());
+			ah.setNota(LeerNota());
+			txtfecha.setText("");
+			txtMonto.setText("");
+			txtnota.setText("");
+			txtS.setText("");
+			Listado();
+		}else JOptionPane.showMessageDialog(this, "El código no existe");
+	}
+}
